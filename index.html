@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Спаси свой десерт! — Цех85 × Сумерки</title>
+  <meta name="description" content="Интерактивная игра Цех85 × Сумерки. Выбирай, кому довериться, куда свернуть и как не остаться без сладкого.">
+  <meta name="theme-color" content="#1c2421">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<main class="stage" data-state="idle">
+
+  <!-- Сцена: иллюстрация, мысль-бабл, силуэт Беллы -->
+  <section class="scene" aria-label="Сцена: Форкс">
+    <img class="scene__img" src="assets/scene-illustration.jpg" alt="Дождливый Форкс: лесистая долина, деревянная вывеска и дорога к городку" decoding="async" fetchpriority="high">
+
+    <div class="bubble" role="note" aria-label="Кажется, в Цехе85 еще горит свет...">
+      <div class="bubble__anim">
+        <div class="bubble__flip">
+          <div class="bubble__paper" aria-hidden="true">
+            <div class="paper-backing"><img src="assets/paper-backing.svg" alt=""></div>
+            <div class="paper-speech-box">
+              <div class="paper-speech"><img src="assets/speech-paper.svg" alt=""></div>
+            </div>
+            <div class="paper-text-box">
+              <div class="paper-text">
+                <div class="paper-text__inner">
+                  <p class="paper-text__line paper-text__line--first"><span>Кажется, в  Цехе</span><span class="accent">85 </span></p>
+                  <p class="paper-text__line">еще горит свет...</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bella" aria-hidden="true"><img src="assets/bella-silhouette.png" alt=""></div>
+  </section>
+
+  <!-- Страница журнала -->
+  <article class="journal">
+    <img class="journal__torn" src="assets/torn-paper-edge.svg" alt="" aria-hidden="true">
+
+    <p class="journal__logo reveal" style="--d:.15s"><span>Цех</span><span class="accent">85</span><span> × Сумерки</span></p>
+
+    <div class="opening">
+      <header class="intro">
+        <p class="eyebrow reveal" style="--d:.3s">ИНТЕРАКТИВНАЯ ИГРА</p>
+        <h1 class="title reveal" style="--d:.4s">Спаси свой десерт!</h1>
+      </header>
+
+      <div class="premise">
+        <p class="lede reveal" style="--d:.6s">Чем обернется привычный поход за кофе и булочкой?</p>
+        <div class="rule" aria-hidden="true"></div>
+        <div class="copy reveal" style="--d:.8s">
+          <p>Выбирай, кому довериться, куда свернуть </p>
+          <p>и как не остаться без сладкого.</p>
+        </div>
+      </div>
+
+      <div class="start reveal" style="--d:.95s">
+        <!-- data-next="story.html" — страница/экран с игрой; без него кнопка шлёт событие story:start -->
+        <button class="cta" id="start" type="button" data-next="">
+          <span>Начать историю</span>
+        </button>
+      </div>
+    </div>
+  </article>
+
+  <!-- Прогресс истории -->
+  <footer class="progress">
+    <p class="progress__chapter reveal" style="--d:1s">ГЛАВА 01 / 07 · ФОРКС</p>
+    <div class="markers" role="progressbar" aria-label="Глава 1 из 7" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1">
+      <span class="marker is-current"></span>
+      <span class="marker"></span>
+      <span class="marker"></span>
+      <span class="marker"></span>
+      <span class="marker"></span>
+      <span class="marker"></span>
+      <span class="marker"></span>
+    </div>
+    <p class="progress__note reveal" style="--d:1.1s">История с десертом в главной роли</p>
+  </footer>
+
+</main>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

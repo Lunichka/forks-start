@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Спаси свой десерт! — Цех85 × Сумерки</title>
+  <meta name="description" content="Интерактивная игра Цех85 × Сумерки. Выбирай, кому довериться, куда свернуть и как не остаться без сладкого.">
+  <meta name="theme-color" content="#1c2421">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<!--
+  Игра — один HTML: 11 экранов (<section class="screen">), показывается один за раз.
+  Маршруты между экранами и данные десертов — в js/main.js (блок STORY).
+  Единицы: в .scene всё в «пикселях макета» (880 × 824 для сцены справа),
+  см. --x/--y/--w/--h у элементов. Координаты взяты из Figma 1:1.
+-->
+<main class="stage" data-state="idle">
+
+  <!-- ════════ 01 · Форкс · Начало истории ════════ -->
+  <section class="screen" id="s-start" data-screen="start" data-chapter="1" data-label="ФОРКС" aria-label="Форкс · Начало истории">
+    <div class="scene">
+      <img class="bg px-bg" src="assets/scene-illustration.jpg" alt="Дождливый Форкс: лесистая долина, деревянная вывеска и дорога к городку" decoding="async" fetchpriority="high" style="--x:0;--y:0;--w:880;--h:824">
+
+      <div class="bub pop" role="note" aria-label="Кажется, в Цехе85 еще горит свет..." style="--x:92.93;--y:280.42;--w:601.132;--h:263.154;--d:1.15s">
+        <div class="bub__anim">
+          <div class="bubble__flip">
+            <div class="bubble__paper" aria-hidden="true">
+              <div class="paper-backing"><img src="assets/paper-backing.svg" alt=""></div>
+              <div class="paper-speech-box">
+                <div class="paper-speech"><img src="assets/speech-paper.svg" alt=""></div>
+              </div>
+              <div class="paper-text-box">
+                <div class="paper-text">
+                  <div class="paper-text__inner">
+                    <p class="paper-text__line paper-text__line--first"><span>Кажется, в  Цехе</span><span class="accent">85 </span></p>
+                    <p class="paper-text__line">еще горит свет...</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bella" aria-hidden="true"><img src="assets/bella-silhouette.png" alt=""></div>
+    </div>
+
+    <article class="journal">
+      <img class="journal__torn" src="assets/torn-paper-edge.svg" alt="" aria-hidden="true">
+      <p class="journal__logo reveal" style="--d:.15s"><span>Цех</span><span class="accent">85</span><span> × Сумерки</span></p>
+
+      <div class="opening">
+        <header class="intro">
+          <p class="eyebrow reveal" style="--d:.3s">ИНТЕРАКТИВНАЯ ИГРА</p>
+          <h1 class="title reveal" style="--d:.4s">Спаси свой десерт!</h1>
+        </header>
+
+        <div class="premise">
+          <p class="lede reveal" style="--d:.6s">Чем обернется привычный поход за кофе и булочкой?</p>
+          <div class="rule" aria-hidden="true"></div>
+          <div class="copy reveal" style="--d:.8s">
+            <p>Выбирай, кому довериться, куда свернуть </p>
+            <p>и как не остаться без сладкого.</p>
+          </div>
+        </div>
+
+        <div class="reveal" style="--d:.95s">
+          <button class="btn btn--primary btn--wide" type="button" data-action="start"><span>Начать историю</span></button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ════════ 02 · Белла приезжает в кафе ════════ -->
+  <section class="screen" id="s-cafe" data-screen="cafe" data-chapter="2" data-label="БЕЛЛА ПРИХОДИТ В КАФЕ" aria-label="Белла приезжает в кафе">
+    <div class="scene">
+      <img class="bg px-bg" src="assets/img/bg-cafe.jpg" alt="Уютное кафе, за окном дождь" decoding="async" style="--x:0;--y:-175;--w:880;--h:1563.6">
+
+      <div class="ph cast px-far" style="--x:495;--y:503.5;--w:90;--h:161;--r:-0.96deg;--d:.9s">
+        <img src="assets/img/wolf.webp" alt="За окном кто-то крадётся под дождём" style="--ix:0;--iy:20.5;--iw:90;--ih:119.9">
+      </div>
+
+      <div class="ph cast cast--shadow" style="--x:28;--y:310;--w:300;--h:676.3;--d:.35s">
+        <img src="assets/img/bella.webp" alt="Белла Свон" style="--ix:0;--iy:58;--iw:300;--ih:620.5">
+      </div>
+
+      <div class="bub pop" role="note" style="--x:296;--y:258;--w:495;--h:234;--d:1.15s">
+        <div class="bub__anim">
+          <img src="assets/bubbles/cafe-1.svg" alt="">
+          <p class="bub__t" style="--tx:245.8;--ty:111;--tr:-1deg;--fs:42;--lh:44">Хмм… С чего начать?<br>С кофе? Или сразу к<br>десертам?</p>
+        </div>
+      </div>
+    </div>
+
+    <article class="journal">
+      <img class="journal__torn" src="assets/torn-paper-edge.svg" alt="" aria-hidden="true">
+      <p class="journal__logo reveal" style="--d:.15s"><span>Цех</span><span class="accent">85</span><span> × Сумерки</span></p>
+
+      <div class="jbody" style="--top:143">
+        <h1 class="title reveal" style="--d:.3s">Помоги Белле</h1>
+        <div class="story reveal" style="--d:.5s;--mt:58">
+          <p class="story__p">Белла наконец-то добирается до любимого<br class="desk"> кафе.</p>
+          <p class="story__p">За окном дождь. Кофе пахнет корицей.<br class="desk"> И, кажется, сегодня никто не собирается<br class="desk"> её убивать.</p>
+          <p class="story__aside">По крайней мере, пока.</p>
+          <p class="story__p story__p--q">Итак: с чего начнем?</p>
+        </div>
+        <div class="btnrow reveal" style="--d:.8s;--mt:44">
+          <button class="btn btn--primary" type="button" data-action="cafe:coffee"><span>Сначала кофе</span></button>
+          <button class="btn btn--ghost" type="button" data-action="cafe:desserts"><span>Сразу к десертам</span></button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ════════ 03 · Кофе · Выбор ════════ -->
+  <section class="screen screen--shop" id="s-coffee" data-screen="coffee" data-chapter="3" data-label="ВЫБОР ДЕСЕРТА" aria-label="Кофе · Выбор">
+    <div class="shop-bg"><img src="assets/img/bg-counter.jpg" alt="" decoding="async"></div>
+    <header class="shop-head">
+      <p class="journal__logo reveal" style="--d:.15s"><span>Цех</span><span class="accent">85</span><span> × Сумерки</span></p>
+      <h1 class="shop-title reveal" style="--d:.3s">Берем кофе?</h1>
+    </header>
+
+    <div class="cards cards--one">
+      <button class="card card--coffee" type="button" role="radio" aria-checked="false" data-card="coffee" style="--cx:529.4;--cy:200.6;--cr:1deg;--ch:496;--d:.5s;--nl:23;--ny:366;--dy:411.5;--py:455.5;--sr:24">
+        <span class="card__label"></span>
+        <span class="card__radio" aria-hidden="true"></span>
+        <span class="card__tile" style="--tx:16;--ty:64;--tw:354;--th:203;--bg:#EDC1B8"></span>
+        <span class="card__pop ph" style="--x:-32;--y:22.4;--w:393.4;--h:285.9;--r:-6.9deg"><img src="assets/img/coffee.webp" alt="" style="--ix:-14.2;--iy:5.8;--iw:441.9;--ih:574.5"></span>
+        <span class="card__name">Сумеречный латте</span>
+        <span class="card__desc">Романтичный сумрачный напиток</span>
+        <span class="card__price">269 ₽</span>
+        <span class="card__state"></span>
+      </button>
+    </div>
+
+    <div class="shop-cta reveal" style="--d:.9s">
+      <button class="btn btn--primary btn--shop" type="button" data-action="coffee:take"><span>Взять кофе</span></button>
+    </div>
+  </section>
+
+  <!-- ════════ 04 · Десерты · Выбор героя ════════ -->
+  <section class="screen screen--shop" id="s-desserts" data-screen="desserts" data-chapter="3" data-label="ВЫБОР ДЕСЕРТА" aria-label="Десерты · Выбор героя">
+    <div class="shop-bg"><img src="assets/img/bg-counter.jpg" alt="" decoding="async"></div>
+    <header class="shop-head">
+      <p class="journal__logo reveal" style="--d:.15s"><span>Цех</span><span class="accent">85</span><span> × Сумерки</span></p>
+      <h1 class="shop-title reveal" style="--d:.3s">Выбери десерт</h1>
+      <p class="shop-aside reveal" style="--d:.5s">А то, кажется, на него уже кто-то<br class="desk"> положил глаз…</p>
+    </header>
+
+    <div class="cards" role="radiogroup" aria-label="Десерт">
+      <button class="card is-selected" type="button" role="radio" aria-checked="true" data-card="edward" style="--cx:105;--cy:232.8;--cr:-1deg;--ch:452.2;--d:.5s;--nl:24;--ny:323;--dy:367;--py:411">
+        <span class="card__label"></span>
+        <span class="card__radio" aria-hidden="true"></span>
+        <span class="card__tile" style="--tx:17.3;--ty:57.3;--tw:354;--th:203;--bg:#D4BBE2"></span>
+        <span class="card__pop ph" style="--x:-17.1;--y:65;--w:397.8;--h:279.2;--r:-7.1deg"><img src="assets/img/dessert-edward.webp" alt="" style="--ix:-64.1;--iy:-6.5;--iw:529.1;--ih:670.5"></span>
+        <span class="card__name">Торт «Эдвард»</span>
+        <span class="card__desc">Твой личный сорт искушения.</span>
+        <span class="card__price">269 ₽</span>
+        <span class="card__state"></span>
+      </button>
+
+      <button class="card" type="button" role="radio" aria-checked="false" data-card="jacob" style="--cx:540.7;--cy:226;--cr:1deg;--ch:453.3;--d:.65s;--nl:26;--ny:325;--dy:369;--py:414">
+        <span class="card__label"></span>
+        <span class="card__radio" aria-hidden="true"></span>
+        <span class="card__tile" style="--tx:20.2;--ty:63.7;--tw:354;--th:203;--bg:#D4BBE2"></span>
+        <span class="card__pop ph" style="--x:-1.5;--y:20.5;--w:393.4;--h:285.9;--r:-6.9deg"><img src="assets/img/dessert-jacob.webp" alt="" style="--ix:-14.2;--iy:5.8;--iw:441.9;--ih:574.5"></span>
+        <span class="card__name">Торт «Джейкоб»</span>
+        <span class="card__desc">На тёмной стороне — шоколад.</span>
+        <span class="card__price">269 ₽</span>
+        <span class="card__state"></span>
+      </button>
+
+      <button class="card" type="button" role="radio" aria-checked="false" data-card="pane" style="--cx:968.8;--cy:226;--cr:1deg;--ch:465.3;--d:.8s;--nl:24;--ny:336;--dy:380;--py:424;--sr:24">
+        <span class="card__label"></span>
+        <span class="card__radio" aria-hidden="true"></span>
+        <span class="card__tile card__tile--photo" style="--tx:16;--ty:56.3;--tw:358;--th:237.3"><img src="assets/img/dessert-pane.jpg" alt="" style="--ix:-2.4;--iy:-5.5;--iw:371.3;--ih:488.3"></span>
+        <span class="card__name">Пане Банан-Пралини</span>
+        <span class="card__desc">Хрустящий поворот сюжета.</span>
+        <span class="card__price">229 ₽</span>
+        <span class="card__state"></span>
+      </button>
+    </div>
+
+    <div class="shop-cta reveal" style="--d:1s">
+      <button class="btn btn--primary btn--shop" type="button" data-action="desserts:choose"><span>Выбрать этот десерт</span></button>
+    </div>
+  </section>
+
+  <!-- ════════ 05 · Джейкоб · Незваный сладкоежка ════════ -->
+  <section class="screen" id="s-jacob-eats" data-screen="jacob-eats" data-chapter="4" data-label="ДЖЕЙКОБ" aria-label="Джейкоб замечает десерт">
+    <div class="scene">
+      <img class="bg px-bg" src="assets/img/bg-counter.jpg" alt="Кафе The Cozy Spoon, барная стойка" decoding="async" style="--x:-111.8;--y:0;--w:1103.6;--h:824">
+
+      <div class="ph cast cast--shadow" style="--x:197;--y:249.5;--w:242;--h:347.1;--r:-0.12deg;--d:.35s">
+        <img src="assets/img/jacob.webp" alt="Джейкоб" style="--ix:0;--iy:-21.1;--iw:242;--ih:389.2">
+      </div>
+
+      <div class="bub pop" role="note" style="--x:403;--y:238;--w:383;--h:182;--d:1.15s">
+        <div class="bub__anim">
+          <img src="assets/bubbles/jacob-eats-1.svg" alt="">
+          <p class="bub__t" style="--tx:188.5;--ty:79;--tr:-0.6deg;--fs:34.4;--lh:37">О, <span data-bind="dish-gen">торт “Эдвард”</span>?<br>Выглядит весьма<br>заманчиво.</p>
+        </div>
+      </div>
+
+      <figure class="pol pop pop--tilt" style="--x:511.5;--y:450;--w:305;--h:303.75;--r:5deg;--iw:281;--ih:228.75;--tapex:102.5;--d:1.4s;--e-ix:-15.8;--e-iy:30.4;--e-iw:315.6;--e-ih:459.7">
+        <div class="pol__img"><img src="assets/img/dessert-edward-tile.jpg" alt=""></div>
+        <figcaption data-bind="dish-name">Торт «Эдвард»</figcaption>
+        <i class="pol__tape" aria-hidden="true"></i>
+      </figure>
+    </div>
+
+    <article class="journal">
+      <img class="journal__torn" src="assets/torn-paper-edge.svg" alt="" aria-hidden="true">
+      <p class="journal__logo reveal" style="--d:.15s"><span>Цех</span><span class="accent">85</span><span> × Сумерки</span></p>
+
+      <div class="jbody" style="--top:114">
+        <h1 class="title reveal" style="--d:.3s">Погоди-ка…<br>Кто это там?</h1>
+        <p class="sub reveal" style="--d:.45s;--mt:18">Джейкоб замечает твой десерт.</p>
+        <p class="lede2 reveal" style="--d:.6s;--mt:57">Нужно не дать ему забрать последний<br class="desk"> кусочек торта.</p>
+        <p class="label reveal" style="--d:.75s;--mt:56;--fs:20">ЧТО БУДЕШЬ ДЕЛАТЬ?</p>
+        <div class="btnstack reveal" style="--d:.85s;--mt:16">
+          <button class="btn btn--primary btn--wide" type="button" data-action="eats:hide"><span>Спрятать десерт</span></button>
+          <button class="btn btn--ghost btn--wide" type="button" data-action="eats:talk"><span>Отвлечь Джейкоба разговором</span></button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ════════ 06 · Джейкоб · Разговор Беллы ════════ -->
+  <section class="screen" id="s-jacob-talk" data-screen="jacob-talk" data-chapter="4" data-label="ДЖЕЙКОБ" aria-label="Разговор с Джейкобом">
+    <div class="scene">
+      <img class="bg px-bg" src="assets/img/bg-counter.jpg" alt="Кафе The Cozy Spoon, барная стойка" decoding="async" style="--x:-111.8;--y:0;--w:1103.6;--h:824">
+
+      <div class="ph cast cast--shadow" style="--x:542;--y:256.9;--w:235.1;--h:337.1;--r:-0.12deg;--d:.5s">
+        <img src="assets/img/jacob.webp" alt="Джейкоб" style="--ix:0;--iy:-20.5;--iw:235.1;--ih:378.1">
+      </div>
+      <div class="ph cast cast--soft" style="--x:519;--y:576;--w:167;--h:95;--d:1.1s">
+        <img src="assets/img/lapush-box.webp" alt="Коробка Лапуш" style="--ix:-.4;--iy:0;--iw:167.8;--ih:95">
+      </div>
+      <div class="ph cast cast--shadow" style="--x:-39;--y:304;--w:243;--h:520;--d:.35s">
+        <img src="assets/img/bella.webp" alt="Белла" style="--ix:0;--iy:44.6;--iw:243;--ih:477.1">
+      </div>
+
+      <div class="bub pop" role="note" style="--x:262;--y:209;--w:341;--h:156;--d:1.3s">
+        <div class="bub__anim">
+          <img src="assets/bubbles/jacob-talk-1.svg" alt="">
+          <p class="bub__t" style="--tx:88.5;--ty:58;--tr:-0.2deg;--fs:36;--lh:38">М-м…</p>
+        </div>
+      </div>
+      <div class="bub pop" role="note" style="--x:184;--y:450;--w:378;--h:192;--d:1.55s">
+        <div class="bub__anim">
+          <img src="assets/bubbles/jacob-talk-2.svg" alt="">
+          <p class="bub__t" style="--tx:177.5;--ty:93.5;--tr:-0.2deg;--fs:36;--lh:39">Давненько я не<br>была в Лапуш!<br>Прокатимся?</p>
+        </div>
+      </div>
+    </div>
+
+    <article class="journal">
+      <img class="journal__torn" src="assets/torn-paper-edge.svg" alt="" aria-hidden="true">
+      <p class="journal__logo reveal" style="--d:.15s"><span>Цех</span><span class="accent">85</span><span> × Сумерки</span></p>
+
+      <div class="jbody" style="--top:114">
+        <h1 class="title reveal" style="--d:.3s">Разговор<br>с Джейкобом</h1>
+        <p class="sub reveal" style="--d:.45s;--mt:18">Кажется, юный оборотень не очень<br class="desk"> расположен к беседе.</p>
+        <p class="label label--wide reveal" style="--d:.6s;--mt:52;--fs:22.5">ВЫБЕРИ РЕПЛИКУ ДЖЕЙКОБА</p>
+        <div class="btnstack reveal" style="--d:.75s;--mt:57">
+          <button class="btn btn--primary btn--wide" type="button" data-action="talk:go"><span>Спросить про Лапуш</span></button>
+          <button class="btn btn--ghost btn--wide" type="button" data-action="talk:go"><span>Позвать на ужин с Калленами</span></button>
+          <button class="btn btn--ghost btn--wide" type="button" data-action="talk:go"><span>Попросить починить мотоцикл</span></button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ════════ 07 · Лес · Две тропы ════════ -->
+  <section class="screen" id="s-forest" data-screen="forest" data-chapter="5" data-label="ЛЕС" aria-label="Лес · Две тропы">
+    <div class="scene">
+      <img class="bg px-bg" src="assets/img/bg-forest.jpg" alt="Туманный хвойный лес и тропа" decoding="async" style="--x:-111.8;--y:0;--w:1103.6;--h:824">
+      <i class="shadow-blob" aria-hidden="true" style="--x:447;--y:737;--w:202;--h:85"></i>
+
+      <div class="ph cast cast--shadow" style="--x:270;--y:230.3;--w:463.1;--h:617.5;--r:-3.63deg;--d:.4s">
+        <img src="assets/img/edward.webp" alt="Эдвард" style="--ix:25.7;--iy:0;--iw:411.7;--ih:617.5">
+      </div>
+
+      <p class="note pop" style="--x:74;--y:596;--w:310;--h:71;--r:-4deg;--d:1.2s"><i class="note__tape" aria-hidden="true"></i><span><svg class="note__arrow" viewBox="0 0 24 12" aria-hidden="true"><path d="M23 6H2M6.5 1.5 2 6l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Кафе осталось там.</span></p>
+    </div>
+
+    <article class="journal">
+      <img class="journal__torn" src="assets/torn-paper-edge.svg" alt="" aria-hidden="true">
+      <p class="journal__logo reveal" style="--d:.15s"><span>Цех</span><span class="accent">85</span><span> × Сумерки</span></p>
+
+      <div class="jbody" style="--top:114">
+        <h1 class="title reveal" style="--d:.3s">Прячем десерт</h1>
+        <p class="sub sub--30 reveal" style="--d:.45s;--mt:19">По дороге из кофейни ты встречаешь<br class="desk"> Эдварда и делишься с ним дилеммой.<br class="desk"> Парень советует припрятать торт в лесу.</p>
+        <div class="paths reveal" style="--d:.7s;--mt:55">
+          <button class="path" type="button" data-action="forest:short">
+            <span class="path__tag">НАПРЯМИК · БОЛЬШЕ РИСКА</span>
+            <span class="path__text">Короткая тропа — быстро, но<br class="desk"> рискованно</span>
+            <svg class="path__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="path" type="button" data-action="forest:long">
+            <span class="path__tag">БЕЗ СПЕШКИ · МЕНЬШЕ РИСКА</span>
+            <span class="path__text">Обходной путь — дольше, зато<br class="desk"> безопаснее</span>
+            <svg class="path__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ════════ 08 · Джеймс · Последний кусок ════════ -->
+  <section class="screen" id="s-james" data-screen="james" data-chapter="6" data-label="ДЖЕЙМС" aria-label="Возвращаемся в кафе">
+    <div class="scene">
+      <img class="bg px-bg" src="assets/img/bg-cafe.jpg" alt="Уютное кафе, за окном дождь" decoding="async" style="--x:0;--y:-175;--w:880;--h:1563.6">
+
+      <div class="ph cast cast--shadow" style="--x:47;--y:243;--w:428;--h:588;--d:.35s">
+        <img src="assets/img/james.webp" alt="Джеймс" style="--ix:0;--iy:70.3;--iw:428;--ih:529.5">
+      </div>
+
+      <div class="bub pop" role="note" style="--x:6;--y:69;--w:380;--h:144;--d:1.2s">
+        <div class="bub__anim">
+          <img src="assets/bubbles/james-2.svg" alt="">
+          <p class="bub__t" style="--tx:198.5;--ty:64.5;--tr:-1deg;--fs:40.5;--lh:42">Ты пришёл за мной?</p>
+        </div>
+      </div>
+      <div class="bub pop" role="note" style="--x:265.6;--y:236.3;--w:313.3;--h:188;--d:1.45s">
+        <div class="bub__anim">
+          <img src="assets/bubbles/james-1.svg" alt="">
+          <p class="bub__t" style="--tx:152.9;--ty:90.7;--tr:-20deg;--fs:40.5;--lh:42">За<br>“Эдвардом”.</p>
+        </div>
+      </div>
+
+      <figure class="pol pop pop--tilt" style="--x:486;--y:432.5;--w:274.4;--h:296.6;--r:-9.11deg;--iw:250.4;--ih:186.65;--tapex:85;--d:1.7s;--e-ix:-58.4;--e-iy:1.6;--e-iw:359.4;--e-ih:474.4">
+        <div class="pol__img"><img src="assets/img/dessert-edward-tile.jpg" alt=""></div>
+        <figcaption data-bind="dish-name">Торт «Эдвард»</figcaption>
+        <i class="pol__tape" aria-hidden="true"></i>
+      </figure>
+    </div>
+
+    <article class="journal">
+      <img class="journal__torn" src="assets/torn-paper-edge.svg" alt="" aria-hidden="true">
+      <p class="journal__logo reveal" style="--d:.15s"><span>Цех</span><span class="accent">85</span><span> × Сумерки</span></p>
+
+      <div class="jbody" style="--top:114">
+        <h1 class="title reveal" style="--d:.3s">Возвращаемся<br>в кафе</h1>
+        <p class="sub reveal" style="--d:.45s;--mt:32">Белла вдруг обнаруживает<br class="desk"> преследователя…<br class="desk"> <span class="sub__2">И, кажется, у этой погони очень сладкая<br class="desk"> причина.</span></p>
+        <p class="label reveal" style="--d:.6s;--mt:67;--fs:14.5">ПОСЛЕДНИЙ ХОД ЗА ТОБОЙ</p>
+        <div class="btnstack reveal" style="--d:.75s;--mt:14">
+          <button class="btn btn--primary btn--wide" type="button" data-action="james:coffee"><span>Отвлечь его кофе</span></button>
+          <button class="btn btn--ghost btn--wide" type="button" data-action="james:deal"><span>Договориться</span></button>
+          <button class="btn btn--ghost btn--wide" type="button" data-action="james:hide"><span>Спрятать десерт</span></button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ════════ 09 · Финал · Торт спасён ════════ -->
+  <section class="screen" id="s-end-saved" data-screen="end-saved" data-chapter="7" data-label="ФИНАЛ" data-note="Сладкая победа" aria-label="Финал · Торт спасён">
+    <div class="scene">
+      <img class="bg px-bg" src="assets/img/bg-forest.jpg" alt="Туманный хвойный лес и тропа" decoding="async" style="--x:-111.8;--y:0;--w:1103.6;--h:824">
+
+      <figure class="pol pol--big pop pop--tilt" style="--x:173;--y:238;--w:480;--h:384;--r:-5deg;--iw:456;--ih:360;--tapex:190;--d:.7s;--e-ix:-25.7;--e-iy:47.9;--e-iw:512.2;--e-ih:723.5">
+        <div class="pol__img"><img src="assets/img/dessert-edward-tile.jpg" alt="" aria-hidden="true"></div>
+        <figcaption class="sr-only" data-bind="dish-name">Торт «Эдвард»</figcaption>
+        <i class="pol__tape" aria-hidden="true"></i>
+      </figure>
+    </div>
+
+    <article class="journal">
+      <img class="journal__torn" src="assets/torn-paper-edge.svg" alt="" aria-hidden="true">
+      <p class="journal__logo reveal" style="--d:.15s"><span>Цех</span><span class="accent">85</span><span> × Сумерки</span></p>
+
+      <div class="jbody" style="--top:114">
+        <h1 class="title reveal" style="--d:.3s">Торт спасён!</h1>
+        <p class="sub sub--30 reveal" style="--d:.45s;--mt:17">Ни один вампир не пострадал.</p>
+        <p class="done reveal" style="--d:.65s;--mt:87"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 14.5 9.5 22 23 3.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Миссия выполнена</p>
+        <p class="note-copy reveal" style="--d:.8s;--mt:18">Теперь можно выдохнуть и наконец заняться<br class="desk"> самым важным — десертом.</p>
+        <div class="btnstack reveal" style="--d:.95s;--mt:80">
+          <a class="btn btn--primary btn--wide" data-menu href="#menu"><span>Посмотреть меню Цех85</span></a>
+          <button class="btn btn--ghost btn--wide" type="button" data-action="restart"><span>Пройти ещё раз</span></button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ════════ 10 · Финал · Джейкоб всё съел ════════ -->
+  <section class="screen screen--card" id="s-end-jacob" data-screen="end-jacob" data-chapter="7" data-label="ФИНАЛ" data-note="Пустая тарелка. Полный Джейкоб." aria-label="Финал · Джейкоб всё съел">
+    <div class="scene scene--wide">
+      <img class="bg px-bg" src="assets/img/bg-counter.jpg" alt="Кафе The Cozy Spoon, барная стойка" decoding="async" style="--x:0;--y:-125.6;--w:1440;--h:1075.2">
+
+      <div class="ph cast" style="--x:687;--y:184;--w:293.8;--h:367.3;--r:38.58deg;--d:.9s">
+        <img src="assets/img/jacob-peek.webp" alt="Джейкоб выглядывает из-за карточки и улыбается" style="--ix:0;--iy:0;--iw:293.8;--ih:367.3">
+      </div>
+
+      <svg class="plate pop" viewBox="824 586 300 150" aria-hidden="true" style="--x:824;--y:586;--w:300;--h:150;--d:1.3s">
+        <ellipse cx="969.5" cy="679" rx="125.5" ry="59" fill="#30231E" fill-opacity=".125"/>
+        <ellipse cx="966.5" cy="662.5" rx="129.5" ry="60.5" fill="#FFF8E9"/>
+        <ellipse cx="966.5" cy="662.5" rx="126.5" ry="57.5" fill="none" stroke="#BEB09A" stroke-width="6"/>
+        <ellipse cx="966" cy="662" rx="106" ry="43" fill="none" stroke="#BEB09A" stroke-width="2"/>
+        <g fill="#30231E">
+          <circle cx="988" cy="678" r="1"/><circle cx="934" cy="663" r="1"/><ellipse cx="950.5" cy="671" rx=".5" ry="1"/>
+          <ellipse cx="986.5" cy="663" rx=".5" ry="1"/><ellipse cx="961.5" cy="654" rx=".5" ry="1" transform="rotate(55 961.5 654)"/>
+          <circle cx="1000.5" cy="655.5" r="1.5"/><ellipse cx="977.5" cy="653.5" rx="2" ry="1.5" transform="rotate(-43 977.5 653.5)"/>
+          <circle cx="969.5" cy="666.5" r="2.5"/><circle cx="931" cy="651" r="2"/><circle cx="939.5" cy="655.5" r=".5"/>
+        </g>
+      </svg>
+    </div>
+
+    <article class="journal journal--card">
+      <p class="journal__logo journal__logo--none" aria-hidden="true"></p>
+      <div class="jbody" style="--top:48">
+        <h1 class="title reveal" style="--d:.3s;--tfs:64">Джейкоб всё<br class="desk"> съел!</h1>
+        <p class="sub reveal" style="--d:.45s;--mt:20;--sfs:32.7">Он обернулся волком и без труда нашёл<br class="desk"> спрятанный кусочек в лесу.</p>
+        <div class="btnstack reveal" style="--d:.85s;--mt:82">
+          <a class="btn btn--primary btn--wide" data-menu href="#menu"><span>Посмотреть меню Цех85</span></a>
+          <button class="btn btn--ghost btn--wide" type="button" data-action="restart"><span>Пройти ещё раз</span></button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ════════ 11 · Финал · Последний кусок Джеймса ════════ -->
+  <section class="screen" id="s-end-james" data-screen="end-james" data-chapter="7" data-label="ФИНАЛ" data-note="Десертная драма" aria-label="Финал · Последний кусок забрал Джеймс">
+    <div class="scene">
+      <img class="bg px-bg" src="assets/img/bg-cafe.jpg" alt="Уютное кафе, за окном дождь" decoding="async" style="--x:0;--y:-175;--w:880;--h:1563.6">
+
+      <div class="ph cast cast--shadow" style="--x:116;--y:286;--w:359;--h:538;--d:.35s">
+        <img src="assets/img/james-hand.webp" alt="Джеймс задумчиво облизывается" style="--ix:.1;--iy:0;--iw:358.8;--ih:538">
+      </div>
+
+      <div class="bub pop" role="note" style="--x:348.5;--y:173.8;--w:416.3;--h:162.1;--d:1.2s">
+        <div class="bub__anim">
+          <img src="assets/bubbles/james-end-1.svg" alt="">
+          <p class="bub__t" style="--tx:208.5;--ty:81.2;--tr:-5deg;--fs:35;--lh:38">Это было вкуснее, чем<br>погоня за Беллой.</p>
+        </div>
+      </div>
+
+      <figure class="pol pop pop--tilt" style="--x:528.7;--y:412;--w:300;--h:275;--r:5deg;--iw:276;--ih:225;--tapex:100;--d:1.5s;--e-ix:-15.5;--e-iy:29.9;--e-iw:310;--e-ih:452.2">
+        <div class="pol__img"><img src="assets/img/dessert-edward-tile.jpg" alt=""></div>
+        <figcaption class="sr-only" data-bind="dish-name">Торт «Эдвард»</figcaption>
+        <i class="pol__tape" aria-hidden="true"></i>
+      </figure>
+    </div>
+
+    <article class="journal">
+      <img class="journal__torn" src="assets/torn-paper-edge.svg" alt="" aria-hidden="true">
+      <p class="journal__logo reveal" style="--d:.15s"><span>Цех</span><span class="accent">85</span><span> × Сумерки</span></p>
+
+      <div class="jbody" style="--top:114">
+        <h1 class="title reveal" style="--d:.3s">Последний<br>кусок забрал<br>Джеймс</h1>
+        <p class="aside reveal" style="--d:.5s;--mt:73">Кажется, кофе было недостаточно.</p>
+        <div class="btnstack reveal" style="--d:.8s;--mt:75">
+          <a class="btn btn--primary btn--wide" data-menu href="#menu"><span>Посмотреть меню Цех85</span></a>
+          <button class="btn btn--ghost btn--wide" type="button" data-action="restart"><span>Пройти ещё раз</span></button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ════════ Панель прогресса (общая) ════════ -->
+  <footer class="progress">
+    <p class="progress__chapter" id="chapter">ГЛАВА 01 / 07 · ФОРКС</p>
+    <div class="markers" id="markers" role="progressbar" aria-label="Глава 1 из 7" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1">
+      <span class="marker"></span><span class="marker"></span><span class="marker"></span><span class="marker"></span><span class="marker"></span><span class="marker"></span><span class="marker"></span>
+    </div>
+    <p class="progress__note" id="note">История с десертом в главной роли</p>
+  </footer>
+
+</main>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
